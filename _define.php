@@ -15,9 +15,9 @@ $this->registerModule(
     'Word Count',
     'Counts characters, words and folios, reading time of entry',
     'Franck Paul',
-    '7.5.1',
+    '8.0',
     [
-        'date'     => '2026-04-02T09:53:51+0200',
+        'date'     => '2026-08-03T10:16:50+0200',
         'requires' => [
             ['core', '2.39'],
             ['TemplateHelper'],
