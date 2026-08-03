@@ -1,12 +1,12 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="wordCount">
     <name>Word Count</name>
-    <version>7.5.1</version>
+    <version>8.0</version>
     <author>Franck Paul</author>
     <desc>Counts characters, words and folios, reading time of entry</desc>
-    <date>2026-04-02T09:53:51+0200</date>
-    <file>https://github.com/franck-paul/wordCount/releases/download/7.5.1/plugin-wordCount-7.5.1.zip</file>
-    <da:dcmin>2.36</da:dcmin>
+    <date>2026-08-03T10:16:50+0200</date>
+    <file>https://github.com/franck-paul/wordCount/releases/download/8.0/plugin-wordCount-8.0.zip</file>
+    <da:dcmin>2.39</da:dcmin>
     <da:details>https://dotclear.org/plugin/detail/wordCount</da:details>
     <da:support>https://github.com/franck-paul/wordCount</da:support>
   </module>
