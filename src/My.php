@@ -36,12 +36,20 @@ class My extends MyPlugin
      */
     public const DEFAULT_INTERVAL = 60;
 
-    /*
-     * Widget available contexts
+    // Widget available contexts
+
+    /**
+     * @var int WIDGET_POSTS_AND_PAGES
      */
     public const WIDGET_POSTS_AND_PAGES = 0;
 
+    /**
+     * @var int WIDGET_POSTS_ONLY
+     */
     public const WIDGET_POSTS_ONLY = 1;
 
+    /**
+     * @var int WIDGET_PAGES_ONLY
+     */
     public const WIDGET_PAGES_ONLY = 2;
 }
