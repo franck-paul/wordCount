@@ -45,9 +45,9 @@ class Install
                 }
 
                 // Change settings names (remove wc_ prefix in them)
-                $rename = static function (string $name, BlogWorkspaceInterface $settings): void {
-                    if ($settings->settingExists('wc_' . $name, true)) {
-                        $settings->rename('wc_' . $name, $name);
+                $rename = static function (string $name, BlogWorkspaceInterface $blogWorkspace): void {
+                    if ($blogWorkspace->settingExists('wc_' . $name, true)) {
+                        $blogWorkspace->rename('wc_' . $name, $name);
                     }
                 };
 

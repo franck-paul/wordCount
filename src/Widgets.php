@@ -20,10 +20,10 @@ use Dotclear\Plugin\widgets\WidgetsStack;
 
 class Widgets
 {
-    public static function initWidgets(WidgetsStack $w): string
+    public static function initWidgets(WidgetsStack $widgetsStack): string
     {
         // Widget for all series
-        $w
+        $widgetsStack
             ->create('wordcount', __('Word Count'), FrontendWidgets::widgetWordCount(...), null, __('Word Count'), My::id())
             ->addTitle(__('Statistics'))
             ->setting(

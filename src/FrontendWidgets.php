@@ -28,16 +28,16 @@ class FrontendWidgets
     /**
      * Render widget
      *
-     * @param      WidgetsElement  $widget      The widget
+     * @param      WidgetsElement  $widgetsElement      The widget
      */
-    public static function widgetWordCount(WidgetsElement $widget): string
+    public static function widgetWordCount(WidgetsElement $widgetsElement): string
     {
-        if ($widget->offline) {
+        if ($widgetsElement->offline) {
             // Widget offline
             return '';
         }
 
-        $where = is_numeric($where = $widget->get('where')) ? (int) $where : My::WIDGET_POSTS_AND_PAGES;
+        $where = is_numeric($where = $widgetsElement->get('where')) ? (int) $where : My::WIDGET_POSTS_AND_PAGES;
         switch (App::url()->getType()) {
             case 'post':
                 if ($where !== My::WIDGET_POSTS_AND_PAGES && $where !== My::WIDGET_POSTS_ONLY) {
@@ -59,13 +59,13 @@ class FrontendWidgets
         }
 
         // Get widget title
-        $res = ($widget->title ? $widget->renderTitle(Html::escapeHTML($widget->title)) . "\n" : '');
+        $res = ($widgetsElement->title ? $widgetsElement->renderTitle(Html::escapeHTML($widgetsElement->title)) . "\n" : '');
 
         // Get counters
         $settings = My::settings();
 
         if (App::frontend()->context()->posts instanceof MetaRecord) {
-            $wpm = is_numeric($wpm = $widget->get('wpm')) ? (int) $wpm : ($settings->getInt('wpm', false) ?: My::DEFAULT_WPM);
+            $wpm = is_numeric($wpm = $widgetsElement->get('wpm')) ? (int) $wpm : ($settings->getInt('wpm', false) ?: My::DEFAULT_WPM);
 
             $excerpt = App::frontend()->context()->posts->getExcerpt();
             $content = App::frontend()->context()->posts->getContent();
@@ -74,15 +74,15 @@ class FrontendWidgets
                 $excerpt . ' ' . $content,
                 $wpm,
                 true,
-                (bool) $widget->get('chars'),
-                (bool) $widget->get('words'),
-                (bool) $widget->get('folios'),
-                (bool) $widget->get('time'),
-                (bool) $widget->get('list')
+                (bool) $widgetsElement->get('chars'),
+                (bool) $widgetsElement->get('words'),
+                (bool) $widgetsElement->get('folios'),
+                (bool) $widgetsElement->get('time'),
+                (bool) $widgetsElement->get('list')
             );
 
             // Assemble
-            if (!$widget->get('list')) {
+            if (!$widgetsElement->get('list')) {
                 $counters = (new Para())
                     ->items([
                         (new Text(null, $counters)),
@@ -94,6 +94,6 @@ class FrontendWidgets
         }
 
         // Return final markup
-        return $widget->renderDiv((bool) $widget->content_only, implode(' ', ['wordcount', $widget->class]), '', $res);
+        return $widgetsElement->renderDiv((bool) $widgetsElement->content_only, implode(' ', ['wordcount', $widgetsElement->class]), '', $res);
     }
 }

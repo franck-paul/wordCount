@@ -49,19 +49,19 @@ class BackendBehaviors
     /**
      * wordCount  behavior callback
      *
-     * @param      MetaRecord|null  $post   The post
+     * @param      MetaRecord|null  $metaRecord   The post
      */
-    public static function wordCount(?MetaRecord $post): string
+    public static function wordCount(?MetaRecord $metaRecord): string
     {
         $settings = My::settings();
         if ($settings->getBool('active')) {
             $details = $settings->getBool('details');
             $infos   = [];
-            if ($post instanceof MetaRecord) {
+            if ($metaRecord instanceof MetaRecord) {
                 $wpm = $settings->getInt('wpm', false) ?: My::DEFAULT_WPM;
 
-                $excerpt = $post->strField('post_excerpt_xhtml');
-                $content = $post->strField('post_content_xhtml');
+                $excerpt = $metaRecord->strField('post_excerpt_xhtml');
+                $content = $metaRecord->strField('post_content_xhtml');
 
                 $countersExcerpt = $details ? Helper::getCounters($excerpt, $wpm) : '';
                 $countersContent = $details ? Helper::getCounters($content, $wpm) : '';
