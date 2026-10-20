@@ -3,7 +3,7 @@
 [![Release](https://img.shields.io/github/v/release/franck-paul/wordCount)](https://github.com/franck-paul/wordCount/releases)
 [![Date](https://img.shields.io/github/release-date/franck-paul/wordCount)](https://github.com/franck-paul/wordCount/releases)
 [![Issues](https://img.shields.io/github/issues/franck-paul/wordCount)](https://github.com/franck-paul/wordCount/issues)
-[![License](https://img.shields.io/github/license/franck-paul/wordCount)](https://github.com/franck-paul/wordCount/blob/master/LICENSE)
+[![License](https://img.shields.io/github/license/franck-paul/wordCount)](https://github.com/franck-paul/wordCount/blob/main/LICENSE)
 
 Affiche le nombre de caractères, de mots, de folios et la durée estimée de lecture d'un billet sur la base d'une moyenne de 230 mots lu par minute (valeur réglable pour le blog dans les options du plugin).
 
