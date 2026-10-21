@@ -66,7 +66,10 @@ class BackendBehaviors
                 $countersExcerpt = $details ? Helper::getCounters($excerpt, $wpm) : '';
                 $countersContent = $details ? Helper::getCounters($content, $wpm) : '';
 
-                $text = implode(' ', array_filter([$excerpt, $content]));
+                $text = implode(' ', array_filter(
+                    [$excerpt, $content],
+                    fn ($v): bool => !empty($v)
+                ));
 
                 $countersTotal = Helper::getCounters($text, $wpm, ($excerpt !== ''));
 
