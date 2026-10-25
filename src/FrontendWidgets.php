@@ -32,7 +32,7 @@ class FrontendWidgets
      */
     public static function widgetWordCount(WidgetsElement $widgetsElement): string
     {
-        if ($widgetsElement->offline) {
+        if ($widgetsElement->isOffline()) {
             // Widget offline
             return '';
         }
@@ -59,7 +59,7 @@ class FrontendWidgets
         }
 
         // Get widget title
-        $res = ($widgetsElement->title ? $widgetsElement->renderTitle(Html::escapeHTML($widgetsElement->title)) . "\n" : '');
+        $res = ($widgetsElement->getTitle() !== '' ? $widgetsElement->renderTitle(Html::escapeHTML($widgetsElement->getTitle())) . "\n" : '');
 
         // Get counters
         $settings = My::settings();
@@ -94,6 +94,6 @@ class FrontendWidgets
         }
 
         // Return final markup
-        return $widgetsElement->renderDiv((bool) $widgetsElement->content_only, implode(' ', ['wordcount', $widgetsElement->class]), '', $res);
+        return $widgetsElement->renderDiv($widgetsElement->getContentOnly(), implode(' ', ['wordcount', $widgetsElement->getClass()]), '', $res);
     }
 }
