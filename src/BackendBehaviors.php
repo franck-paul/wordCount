@@ -93,7 +93,7 @@ class BackendBehaviors
                         ->items([
                             (new Para())
                                 ->separator((new Single('br'))->render())
-                                ->items(array_map(fn ($item): Text => (new Text(null, $item)), $infos)),
+                                ->items(array_map(fn (string $item): Text => (new Text(null, $item)), $infos)),
                         ]),
                 ])
             ->render();
