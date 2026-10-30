@@ -98,9 +98,9 @@ class BackendRest
                 $countersExcerpt = $details ? Helper::getCounters($excerpt_html, $wpm) : '';
                 $countersContent = $details ? Helper::getCounters($content_html, $wpm) : '';
 
-                $text = ($excerpt_html != '' ? $excerpt_html . ' ' : '');
+                $text = ($excerpt_html !== '' ? $excerpt_html . ' ' : '');
                 $text .= $content_html;
-                $countersTotal = Helper::getCounters($text, $wpm, ($excerpt != ''));
+                $countersTotal = Helper::getCounters($text, $wpm, ($excerpt_html !== ''));
 
                 if ($details) {
                     $html .= __('Excerpt:') . ' ' . ($countersExcerpt ?: '0') . '<br>';
