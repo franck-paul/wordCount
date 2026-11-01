@@ -32,9 +32,9 @@ class BackendBehaviors
     public static function adminPostHeaders(): string
     {
         $settings = My::settings();
-        if ($settings->getBool('active')) {
+        if ($settings->getBool('active', false)) {
             $ret = My::cssLoad('style.css');
-            if ($settings->getBool('autorefresh')) {
+            if ($settings->getBool('autorefresh', false)) {
                 $timeout = $settings->getInt('timeout', false) ?: My::DEFAULT_INTERVAL;
                 $ret .= App::backend()->page()->jsJson('wordcount', ['timeout' => $timeout]) .
                     My::jsLoad('service.js');
@@ -54,8 +54,8 @@ class BackendBehaviors
     public static function wordCount(?MetaRecord $metaRecord): string
     {
         $settings = My::settings();
-        if ($settings->getBool('active')) {
-            $details = $settings->getBool('details');
+        if ($settings->getBool('active', false)) {
+            $details = $settings->getBool('details', false);
             $infos   = [];
             if ($metaRecord instanceof MetaRecord) {
                 $wpm = $settings->getInt('wpm', false) ?: My::DEFAULT_WPM;

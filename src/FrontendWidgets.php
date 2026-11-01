@@ -82,7 +82,7 @@ class FrontendWidgets
             );
 
             // Assemble
-            if (!$widgetsElement->get('list')) {
+            if (!(bool) $widgetsElement->get('list')) {
                 $counters = (new Para())
                     ->items([
                         (new Text(null, $counters)),

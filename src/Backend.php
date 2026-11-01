@@ -42,7 +42,7 @@ class Backend
         My::addBackendMenuItem(Menus::MENU_BLOG);
 
         $settings = My::settings();
-        if ($settings->getBool('active') && $settings->getBool('autorefresh')) {
+        if ($settings->getBool('active', false) && $settings->getBool('autorefresh', false)) {
             // Register REST methods
             App::rest()->addFunction('wordCountGetCounters', BackendRest::getCounters(...));
         }

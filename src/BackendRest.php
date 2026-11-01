@@ -35,11 +35,11 @@ class BackendRest
         ];
 
         $settings = My::settings();
-        if ($settings->getBool('active')) {
-            $details = $settings->getBool('details');
+        if ($settings->getBool('active', false)) {
+            $details = $settings->getBool('details', false);
 
-            $excerpt = $post['excerpt'] ?? null;
-            $content = $post['content'] ?? null;
+            $excerpt = $post['excerpt'] ?? '';
+            $content = $post['content'] ?? '';
             $format  = $post['format']  ?? 'xhtml';
 
             // Convert textarea's content to HTML
@@ -55,14 +55,14 @@ class BackendRest
                     break;
             }
 
-            if ($excerpt) {
+            if (!empty($excerpt)) {
                 $excerpt_html = App::formater()->callEditorFormater('dcLegacyEditor', $format, $excerpt);
                 $excerpt_html = App::filter()->HTMLfilter($excerpt_html);
             } else {
                 $excerpt_html = '';
             }
 
-            if ($content) {
+            if (!empty($content)) {
                 $content_html = App::formater()->callEditorFormater('dcLegacyEditor', $format, $content);
                 $content_html = App::filter()->HTMLfilter($content_html);
             } else {
