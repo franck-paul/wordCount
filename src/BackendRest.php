@@ -69,13 +69,6 @@ class BackendRest
                 $content_html = '';
             }
 
-            # --BEHAVIOR-- coreContentFilter -- string, array<int, array<int, string>> -- since 2.34
-            # deprecated since 2.40 cope with coreContentFilterV2 instead
-            App::behavior()->callBehavior('coreContentFilter', 'post', [
-                [&$excerpt_html, 'html'],
-                [&$content_html, 'html'],
-            ]);
-
             # --BEHAVIOR-- coreContentFilterV2 -- string, Content[] -- since 2.40
             $excerpt = new Content('html', $excerpt_html);
             $content = new Content('html', $content_html);
