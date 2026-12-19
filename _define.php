@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Word Count',
         'Counts characters, words and folios, reading time of entry',
         'Franck Paul',
-        '9.0',
+        '9.1',
         [
-            'date'     => '2026-11-08T10:28:05+0100',
+            'date'     => '2026-12-19T10:49:13+0100',
             'requires' => [
                 ['core', '2.40'],
                 ['TemplateHelper'],
