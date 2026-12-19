@@ -97,7 +97,10 @@ class Manage
         $autorefresh = $settings->getBool('autorefresh', false);
         $timeout     = $settings->getInt('timeout', false) ?: My::DEFAULT_INTERVAL;
 
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('options-form')
+        );
 
         echo App::backend()->page()->breadcrumb(
             [
